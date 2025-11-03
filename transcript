@@ -1,0 +1,25 @@
+# do run_compression.tcl 
+# === IMAGE COMPRESSION === 
+#  
+# 0
+# 0
+# Running MASK compression... 
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module barrel_shifter_mask
+# 
+# Top level modules:
+# 	barrel_shifter_mask
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module compress_mask
+# 
+# Top level modules:
+# 	compress_mask
+# vsim work.compress_mask 
+# Loading work.compress_mask
+# Loading work.barrel_shifter_mask
+# === MASK COMPRESSION START ===
+# Found 50325 pixels
+# Compressed 50325 pixels to 25162 values (2:1 ratio)
+# === MASK COMPRESSION COMPLETE ===
+# ** Note: $finish    : compress_mask.v(50)
+#    Time: 0 ps  Iteration: 0  Instance: /compress_mask

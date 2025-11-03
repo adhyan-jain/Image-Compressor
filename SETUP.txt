@@ -1,0 +1,41 @@
+=== IMAGE COMPRESSOR SETUP ===
+
+FOLDER STRUCTURE:
+1. Keep Python files HERE (current folder):
+   - prepare_input_color.py
+   - reconstruction.py
+   - input.jpg (your image)
+
+2. Move to ModelSim folder:
+   - compress_mask.v
+   - compress_mux.v
+   - run_compression.tcl
+
+HOW IT WORKS:
+1. Run Python here:
+   python prepare_input_color.py
+   
+   This creates:
+   - input_pixels.txt
+   - input_grayscale.png
+
+2. Copy input_pixels.txt to ModelSim folder
+
+3. Run ModelSim there:
+   vsim -do run_compression.tcl
+   
+   This creates:
+   - compressed_mask.txt
+   - compressed_mux.txt
+
+4. Copy compressed files back here
+
+5. Run reconstruction:
+   python reconstruction.py
+   
+   This creates:
+   - comparison_mask.png
+   - comparison_mux.png
+
+THAT'S IT!
+Works with ANY image size automatically.

@@ -1,4 +1,6 @@
-# do run_compression.tcl 
+# cd /c/Users/Adhyan/OneDrive/Desktop/image_compressor 
+# couldn't change working directory to "/c/Users/Adhyan/OneDrive/Desktop/image_compressor": no such file or directory
+#  do run_compression.tcl 
 # === IMAGE COMPRESSION === 
 #  
 # 0
@@ -16,10 +18,7 @@
 # 	compress_mask
 # vsim work.compress_mask 
 # Loading work.compress_mask
-# Loading work.barrel_shifter_mask
-# === MASK COMPRESSION START ===
-# Found 50325 pixels
-# Compressed 50325 pixels to 25162 values (2:1 ratio)
-# === MASK COMPRESSION COMPLETE ===
-# ** Note: $finish    : compress_mask.v(50)
+# MASK Method: Starting compression...
+# MASK Method: Compressed 50325 -> 25162 values | Time: 0 ns
+# ** Note: $finish    : compress_mask.v(37)
 #    Time: 0 ps  Iteration: 0  Instance: /compress_mask

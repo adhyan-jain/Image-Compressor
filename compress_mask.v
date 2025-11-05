@@ -1,31 +1,27 @@
 `timescale 1ns / 1ps
 
-// Simple Image Compression - Mask Method
-// Compresses grayscale images by averaging every 2 pixels into 1 (2:1 ratio)
-
+// Image Compression - Mask Method
 module compress_mask;
-    integer out_file, i;
-    integer pixel_count;
+    integer out_file, i, pixel_count;
+    integer start_time, end_time;
     reg [7:0] pixel_data [0:100000];
     reg [7:0] compressed_value;
 
     initial begin
-        $display("=== MASK COMPRESSION START ===");
+        start_time = $time;
+        $display("MASK Method: Starting compression...");
         
-        // Read grayscale pixel data
-        $readmemh("C:/Users/Adhyan/OneDrive/Desktop/image_compressor/input_pixels.txt", pixel_data);
+    // Read input pixels from a file placed next to this simulation (use relative path)
+    $readmemh("input_pixels.txt", pixel_data);
         
-        // Count pixels
         pixel_count = 0;
         while (pixel_data[pixel_count] !== 8'hxx && pixel_count < 100000) begin
             pixel_count = pixel_count + 1;
         end
-        $display("Found %0d pixels", pixel_count);
         
-        // Open output file
-        out_file = $fopen("C:/Users/Adhyan/OneDrive/Desktop/image_compressor/compressed_mask.txt", "w");
+    // Write output next to this simulation (use relative path)
+    out_file = $fopen("compressed_mask.txt", "w");
        
-        // Compress: Average every 2 pixels into 1 (pure shift/mask)
         for (i = 0; i < pixel_count; i = i + 2) begin
             if (i + 1 < pixel_count) begin
                 compressed_value = (pixel_data[i] + pixel_data[i+1]) >> 1;
@@ -36,8 +32,8 @@ module compress_mask;
         end
         
         $fclose(out_file);
-        $display("Compressed %0d pixels to %0d values (2:1 ratio)", pixel_count, pixel_count/2);
-        $display("=== MASK COMPRESSION COMPLETE ===");
+        end_time = $time;
+        $display("MASK Method: Compressed %0d -> %0d values | Time: %0d ns", pixel_count, pixel_count/2, end_time - start_time);
         $finish;
     end
 endmodule

@@ -1,7 +1,6 @@
 `timescale 1ns / 1ps
 
-// Barrel shifter for mask-based compression
-// Uses pure shifting operator
+// Barrel shifter using shift operator
 module barrel_shifter_mask (
     input  [7:0] data_in,
     input  [2:0] shift_amt,
